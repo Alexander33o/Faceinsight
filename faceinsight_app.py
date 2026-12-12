@@ -1,6 +1,6 @@
 from __future__ import annotations
-"""FaceInsight – Start: streamlit run faceinsight_app.py
-Benötigt: pip install streamlit mediapipe==0.10.14 opencv-python-headless numpy pillow"""
+# FaceInsight - Start: streamlit run faceinsight_app.py
+# Benoetigt: streamlit, mediapipe, opencv-python-headless, numpy, pillow
 
 # ===== models =====
 from dataclasses import dataclass, field
@@ -59,7 +59,7 @@ class Report:
     limitations: list[str]
 
 # ===== landmarks =====
-"""Landmark-Erkennung (MediaPipe FaceMesh). Lazy imports, damit die Mathematik ohne Modelle testbar bleibt."""
+
 import numpy as np
 
 
@@ -131,7 +131,7 @@ def assess(image_bgr: np.ndarray, pts: np.ndarray, view: str) -> Quality:
     return Quality(max(score, 0.0), issues, yaw, roll)
 
 # ===== measure =====
-"""Proportionen aus Frontal-Landmarks. Alle Referenzbereiche sind weite Orientierungen, keine Normen oder Schönheitsideale."""
+
 import numpy as np
 
 TOP, GLABELLA, SUBNASALE, CHIN = 10, 9, 2, 152
@@ -186,7 +186,7 @@ def measure_front(p: np.ndarray) -> list[Measurement]:
     ]
 
 # ===== content =====
-"""Redaktionelle Inhalte. Bewusst allgemein gehalten; keine Diagnosen, keine Produktempfehlungen."""
+
 
 CARE = [
     ("Sonnenschutz", "Täglich ein Sonnenschutzmittel (LSF 30+) im Gesicht ist die am besten belegte Hautpflege-Maßnahme."),
